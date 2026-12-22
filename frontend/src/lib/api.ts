@@ -68,19 +68,19 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   return res.json() as Promise<T>;
 }
 
-export async function downloadDocumentFile(docId: number, format: 'pdf' | 'docx', fallbackName: string) {
+export async function downloadApiFile(path: string, fallbackName: string) {
   const token = getStoredToken();
   const headers: Record<string, string> = {};
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}/api/documents/${docId}/${format}`, { headers });
+  const res = await fetch(`${API_BASE}${path}`, { headers });
   if (!res.ok) {
-    throw new ApiError(`Failed to download ${format.toUpperCase()} (${res.status})`, res.status);
+    throw new ApiError(`Download failed (${res.status})`, res.status);
   }
 
   const disposition = res.headers.get('Content-Disposition') || '';
   const match = disposition.match(/filename="([^"]+)"/);
-  const filename = match ? match[1] : `${fallbackName.replace(/[^A-Za-z0-9_-]+/g, '_')}.${format}`;
+  const filename = match ? match[1] : fallbackName;
 
   const blob = await res.blob();
   const url = URL.createObjectURL(blob);
@@ -91,4 +91,11 @@ export async function downloadDocumentFile(docId: number, format: 'pdf' | 'docx'
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+export async function downloadDocumentFile(docId: number, format: 'pdf' | 'docx', fallbackName: string) {
+  return downloadApiFile(
+    `/api/documents/${docId}/${format}`,
+    `${fallbackName.replace(/[^A-Za-z0-9_-]+/g, '_')}.${format}`
+  );
 }

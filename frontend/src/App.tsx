@@ -9,6 +9,8 @@ import { EmployeesPage } from './pages/EmployeesPage';
 import { MeetingAssistantPage } from './pages/MeetingAssistantPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { FollowupsPage } from './pages/FollowupsPage';
+import { MonthlyBriefingsPage } from './pages/MonthlyBriefingsPage';
+import { StakeholderPortalPage } from './pages/StakeholderPortalPage';
 
 const AppShell: React.FC = () => {
   const { user, loading } = useAuth();
@@ -40,6 +42,7 @@ const AppShell: React.FC = () => {
         {activePage === 'dashboard' && <DashboardPage onNavigate={setActivePage} notify={notify} />}
         {activePage === 'employees' && <EmployeesPage notify={notify} />}
         {activePage === 'assistant' && <MeetingAssistantPage notify={notify} />}
+        {activePage === 'briefings' && <MonthlyBriefingsPage notify={notify} />}
         {activePage === 'documents' && <DocumentsPage notify={notify} />}
         {activePage === 'followups' && <FollowupsPage notify={notify} />}
       </Layout>
@@ -49,6 +52,14 @@ const AppShell: React.FC = () => {
 };
 
 export default function App() {
+  const briefingToken = new URLSearchParams(window.location.search).get('briefing_token');
+  if (briefingToken) {
+    return (
+      <ThemeProvider>
+        <StakeholderPortalPage token={briefingToken} />
+      </ThemeProvider>
+    );
+  }
   return (
     <ThemeProvider>
       <AuthProvider>

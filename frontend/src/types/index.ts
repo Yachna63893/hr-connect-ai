@@ -178,15 +178,28 @@ export interface DashboardData {
 }
 
 export const DEPARTMENTS = [
+  'HR',
+  'Finance',
+  'IT',
+  'Sales',
+  'Marketing',
+  'Operations',
+  'Management',
   'Engineering',
   'Product',
   'Design',
   'Human Resources',
+  'Customer Success',
+];
+
+export const BRIEFING_DEPARTMENTS = [
+  'HR',
+  'Finance',
+  'IT',
   'Sales',
   'Marketing',
-  'Finance',
   'Operations',
-  'Customer Success',
+  'Management',
 ];
 
 export const MEETING_TYPES = [

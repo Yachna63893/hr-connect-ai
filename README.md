@@ -24,6 +24,13 @@ Full-stack, responsive HR SaaS application for employee relationship management,
   - **Atomic approval** saves the meeting minutes, follow-up tasks, and document record together in a single transaction.
 - **Document Automation:** Generate **Meeting Minutes** and **HR Interaction Reports**, live paper-style preview, working **PDF** and **Word (.docx)** downloads, searchable library, and delete.
 - **Follow-up Tracker:** Filter tabs (All, Overdue, Pending, In Progress, Completed), inline owner/deadline/status updates, quick-add task modal, and complete/reopen toggles.
+- **Monthly Briefings (Exception-Based Stakeholder Automation):**
+  - 8-tab workspace: **Overview**, **Stakeholders**, **Collect Updates**, **AI Insights**, **Dependencies**, **Meeting Agenda**, **Reports & PPT**, and **Action Tracker**.
+  - **Exception-Based Classification (USP):** Automatically classifies departments as **GREEN** (`>= 90%`, summary only), **YELLOW** (`70%–89%`), or **RED** (`< 70%` or critical blocker), with configurable thresholds and manual HR overrides.
+  - **Token-Scoped Stakeholder Portal:** Unique `?briefing_token=<token>` links for saving drafts and submitting monthly updates.
+  - **AI Consolidation & Agenda Generator:** Separates submitted facts from AI advisory recommendations; prioritizes Critical/At-Risk departments in the meeting agenda.
+  - **Exports:** 10-slide PowerPoint (`.pptx` via `python-pptx`), PDF, Word (`.docx`), and Calendar (`.ics`) invitations.
+  - **Demo Data:** One-click **Load Demo Data** button for 7 departments across 3 consecutive months.
 
 ---
 

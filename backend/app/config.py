@@ -58,15 +58,28 @@ def get_gemini_model() -> str:
 
 
 DEPARTMENTS = [
+    "HR",
+    "Finance",
+    "IT",
+    "Sales",
+    "Marketing",
+    "Operations",
+    "Management",
     "Engineering",
     "Product",
     "Design",
     "Human Resources",
+    "Customer Success",
+]
+
+BRIEFING_DEPARTMENTS = [
+    "HR",
+    "Finance",
+    "IT",
     "Sales",
     "Marketing",
-    "Finance",
     "Operations",
-    "Customer Success",
+    "Management",
 ]
 
 MEETING_TYPES = [

@@ -6,6 +6,7 @@ import {
   Sparkles,
   FileText,
   CheckSquare,
+  Presentation,
   Menu,
   X,
   Sun,
@@ -18,12 +19,13 @@ import { Avatar } from './UI';
 import { useAuth } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 
-export type PageId = 'dashboard' | 'employees' | 'assistant' | 'documents' | 'followups';
+export type PageId = 'dashboard' | 'employees' | 'assistant' | 'documents' | 'followups' | 'briefings';
 
 const NAV_ITEMS: { id: PageId; label: string; icon: React.FC<{ className?: string }> }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'employees', label: 'Employee CRM', icon: Users },
   { id: 'assistant', label: 'AI Meeting Assistant', icon: Sparkles },
+  { id: 'briefings', label: 'Monthly Briefings', icon: Presentation },
   { id: 'documents', label: 'Documents', icon: FileText },
   { id: 'followups', label: 'Follow-up Tracker', icon: CheckSquare },
 ];

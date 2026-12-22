@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import APP_NAME, APP_VERSION, PROJECT_ROOT, get_cors_origins
 from app.database import Base, IS_SQLITE, SessionLocal, engine
-from app.routers import auth, dashboard, documents, employees, meetings, tasks
+from app.routers import auth, briefings, dashboard, documents, employees, meetings, tasks
 from app.seed import seed_database
 
 
@@ -41,6 +41,7 @@ app.include_router(employees.router)
 app.include_router(meetings.router)
 app.include_router(tasks.router)
 app.include_router(documents.router)
+app.include_router(briefings.router)
 
 
 @app.get("/api/health")
