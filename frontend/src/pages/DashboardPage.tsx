@@ -45,12 +45,17 @@ export const DashboardPage: React.FC<{
   notify: (type: 'success' | 'error', text: string) => void;
 }> = ({ onNavigate, notify }) => {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [briefing, setBriefing] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
     try {
-      const res = await apiRequest<DashboardData>('/api/dashboard');
+      const [res, br] = await Promise.all([
+        apiRequest<DashboardData>('/api/dashboard'),
+        apiRequest<any>('/api/resolution/daily-briefing').catch(() => null),
+      ]);
       setData(res);
+      setBriefing(br);
     } catch (err: any) {
       notify('error', err?.message || 'Failed to load dashboard.');
     } finally {
@@ -111,6 +116,59 @@ export const DashboardPage: React.FC<{
           </button>
         </div>
       </div>
+
+      {/* Today's HR Briefing (AI Resolution Center Integration) */}
+      {briefing && (
+        <div className="card space-y-4 border-violet-200/80 bg-gradient-to-br from-violet-50/60 via-white to-indigo-50/40 p-5 dark:border-violet-900/60 dark:from-violet-950/20 dark:via-navy-900 dark:to-navy-900">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                Today&apos;s HR Briefing
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{briefing.summary}</p>
+            </div>
+            <button onClick={() => onNavigate('resolution')} className="btn-primary px-3 py-1.5 text-xs">
+              Open Resolution Center <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
+            {[
+              ['Critical Issues', briefing.stats.critical_issues, 'resolution', 'text-rose-700'],
+              ['Pending Approvals', briefing.stats.pending_approvals, 'followups', 'text-amber-700'],
+              ['Overdue', briefing.stats.overdue_commitments, 'followups', 'text-red-700'],
+              ['Today Meetings', briefing.stats.today_meetings, 'assistant', 'text-indigo-700'],
+              ['Follow-ups', briefing.stats.pending_followups, 'followups', 'text-violet-700'],
+              ['Blocked Depts', briefing.stats.blocked_departments, 'resolution', 'text-orange-700'],
+              ['Due Soon', briefing.stats.upcoming_deadlines, 'followups', 'text-blue-700'],
+              ['Resolved', briefing.stats.recently_resolved, 'resolution', 'text-emerald-700'],
+            ].map(([lbl, val, target, color]) => (
+              <button
+                key={String(lbl)}
+                onClick={() => onNavigate(target as PageId)}
+                className="rounded-xl border border-slate-200/80 bg-white p-2.5 text-left transition hover:border-violet-400 hover:shadow-sm dark:border-slate-800 dark:bg-navy-900"
+              >
+                <div className={`text-lg font-extrabold ${color} dark:text-white`}>{val}</div>
+                <div className="text-[10.5px] font-semibold text-slate-500">{lbl}</div>
+              </button>
+            ))}
+          </div>
+          {briefing.top_actions?.length > 0 && (
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+              {briefing.top_actions.map((a: any, i: number) => (
+                <button
+                  key={i}
+                  onClick={() => onNavigate('resolution')}
+                  className="rounded-xl border border-violet-200 bg-white px-3 py-2 text-left text-xs transition hover:border-violet-500 dark:border-violet-900 dark:bg-navy-900"
+                >
+                  <span className="font-mono font-bold text-violet-700 dark:text-violet-300">{a.issue_code}</span>{' '}
+                  <span className="font-semibold text-slate-900 dark:text-white">{a.title}</span>
+                  <div className="mt-0.5 truncate text-[11px] text-slate-500">{a.action}</div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Deadline Alert */}
       {metrics.overdue_tasks > 0 && (

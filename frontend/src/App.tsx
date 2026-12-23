@@ -11,6 +11,7 @@ import { DocumentsPage } from './pages/DocumentsPage';
 import { FollowupsPage } from './pages/FollowupsPage';
 import { MonthlyBriefingsPage } from './pages/MonthlyBriefingsPage';
 import { StakeholderPortalPage } from './pages/StakeholderPortalPage';
+import { ResolutionCenterPage } from './pages/ResolutionCenterPage';
 
 const AppShell: React.FC = () => {
   const { user, loading } = useAuth();
@@ -43,6 +44,7 @@ const AppShell: React.FC = () => {
         {activePage === 'employees' && <EmployeesPage notify={notify} />}
         {activePage === 'assistant' && <MeetingAssistantPage notify={notify} />}
         {activePage === 'briefings' && <MonthlyBriefingsPage notify={notify} />}
+        {activePage === 'resolution' && <ResolutionCenterPage notify={notify} onNavigate={setActivePage} />}
         {activePage === 'documents' && <DocumentsPage notify={notify} />}
         {activePage === 'followups' && <FollowupsPage notify={notify} />}
       </Layout>
